@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#235327" />
+  <title>NotaKilat</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #f3f5f1;
+      --card: #ffffff;
+      --text: #1c241d;
+      --muted: #5e6960;
+      --primary: #235327;
+      --primary-soft: #e6f0e7;
+      --accent: #a7e847;
+      --border: #dce3dc;
+      --danger: #b42318;
+      --lunas: #16794c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 96px;
+    }
+
+    .topbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pro-tag {
+      background: var(--accent);
+      color: #142416;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .header-pills {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    @keyframes pulseInstall {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .btn-install-pill {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      animation: pulseInstall 2.2s ease-in-out infinite;
+    }
+
+    .btn-install-pill.installed {
+      animation: none;
+      background: var(--accent);
+      color: #152418;
+      border-color: var(--accent);
+    }
+
+    .net-pill {
+      background: rgba(0, 0, 0, 0.18);
+      color: #eef7ef;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .net-pill.offline {
+      background: #7a271a;
+      border-color: #fda29b;
+      color: #fff;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: 1px solid rgba(255,255,255,0.24);
+      background: transparent;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      background: #fff;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 12px auto;
+      padding: 0 12px;
+    }
+
+    .cross-sell-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      margin-bottom: 10px;
+      border-radius: 9px;
+      background: #eaf3eb;
+      border: 1px solid #c9decb;
+      font-size: 0.78rem;
+      color: #1c3521;
+    }
+
+    .cross-sell-btn {
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: var(--primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+    }
+
+    .discount-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .discount-mode {
+      width: 74px;
+      flex-shrink: 0;
+      padding: 8px 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea { min-height: 58px; resize: vertical; }
+
+    .item-row {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      margin-bottom: 8px;
+      background: #fcfdfb;
+    }
+
+    .item-grid {
+      display: grid;
+      grid-template-columns: 2fr 0.8fr 0.9fr 1.2fr auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .item-grid { grid-template-columns: 1fr 1fr; }
+      .item-grid .full-mobile { grid-column: 1 / -1; }
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-wa { background: #16803c; color: #fff; border-color: #16803c; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); border-color: #c7dfd0; }
+    .btn-danger { background: #fef3f2; color: var(--danger); border-color: #fecdca; }
+
+    .summary-box {
+      background: #f9fbf9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin: 4px 0;
+      font-size: 0.88rem;
+    }
+
+    .summary-total {
+      font-size: 1.02rem;
+      font-weight: 800;
+      border-top: 1px dashed var(--border);
+      padding-top: 6px;
+      margin-top: 6px;
+      color: var(--primary);
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pro-prompt-box {
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: #f6faf6;
+      border: 1px solid #b9d4be;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    @keyframes paperPop {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .paper-wrapper { animation: paperPop 0.25s ease-out; }
+
+    .paper-sheet {
+      position: relative;
+      background: #fffef9;
+      border: 1px solid #e6e2d3;
+      border-top: 4px solid #d5cfb8;
+      border-radius: 3px 3px 10px 10px;
+      padding: 18px 16px 22px;
+      box-shadow: 0 1px 0 #e6e2d3, 0 8px 20px rgba(24, 32, 26, 0.08);
+      overflow: hidden;
+      background-image: linear-gradient(to bottom, rgba(245, 240, 220, 0.22), transparent 28px);
+    }
+
+    .watermark-lunas {
+      display: none;
+      position: absolute;
+      top: 44%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-22deg);
+      font-size: 2.8rem;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: rgba(22, 121, 76, 0.18);
+      border: 5px solid rgba(22, 121, 76, 0.25);
+      padding: 4px 18px;
+      border-radius: 10px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+    }
+
+    .paper-sheet.is-lunas .watermark-lunas { display: block; }
+
+    table.doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.86rem;
+    }
+
+    table.doc-table th, table.doc-table td {
+      border-bottom: 1px dashed #dcd7c5;
+      padding: 6px 4px;
+      text-align: left;
+    }
+
+    table.doc-table th.num, table.doc-table td.num { text-align: right; }
+
+    .history-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tiny-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      opacity: 0.9;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #18201a;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      max-width: 90vw;
+      text-align: center;
+      z-index: 50;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; }
+    .hidden { display: none !important; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .topbar, .no-print, .action-bar, .nav-tabs, .toast, .cross-sell-strip, .pro-prompt-box { display: none !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .paper-wrapper { display: block !important; }
+      .paper-sheet { border: none; border-top: none; box-shadow: none; background: #fff; padding: 6px; }
+      .watermark-lunas { color: rgba(22, 121, 76, 0.24) !important; border-color: rgba(22, 121, 76, 0.35) !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-row">
+      <div class="brand-title">
+        <span>NotaKilat</span>
+        <span id="proTag" class="pro-tag hidden">PRO</span>
+      </div>
+      <div class="header-pills">
+        <button type="button" id="headerInstallBtn" class="btn-install-pill">+ Instal</button>
+        <span id="netPill" class="net-pill">Online</span>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-btn active" data-tab="formTab">Buat Nota</button>
+      <button class="nav-btn" data-tab="historyTab">Riwayat (<span id="histCount">0</span>)</button>
+      <button class="nav-btn" data-tab="settingsTab">Pengaturan & Pro</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="cross-sell-strip no-print">
+      <span>Biar harga jual nggak kepepet margin — cek modal di <strong>Kalkulator HPP PO</strong>.</span>
+      <a href="https://sites.google.com/view/catatankonveksi" target="_blank" rel="noopener" class="cross-sell-btn">Cek HPP</a>
+    </div>
+
+    <section id="formTab" class="tab-panel">
+      <div class="card no-print">
+        <h2 class="card-title">1. Data Dokumen</h2>
+        <div class="grid-2">
+          <div>
+            <label>Jenis</label>
+            <select id="docType">
+              <option value="INVOICE">INVOICE / NOTA</option>
+              <option value="KWITANSI">KWITANSI</option>
+            </select>
+          </div>
+          <div>
+            <label>Nomor</label>
+            <input type="text" id="docNumber" placeholder="INV-001" />
+          </div>
+          <div>
+            <label>Tanggal</label>
+            <input type="date" id="docDate" />
+          </div>
+          <div>
+            <label>Jatuh Tempo (Opsional)</label>
+            <input type="date" id="docDueDate" />
+          </div>
+          <div>
+            <label>Status</label>
+            <select id="docStatus">
+              <option value="Belum Lunas">Belum Lunas</option>
+              <option value="DP">DP</option>
+              <option value="Lunas">Lunas</option>
+            </select>
+          </div>
+          <div>
+            <label>Metode Pembayaran</label>
+            <select id="paymentMethod">
+              <option value="Cash">Cash</option>
+              <option value="Transfer">Transfer</option>
+              <option value="QRIS">QRIS</option>
+              <option value="E-Wallet">E-Wallet</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:10px;">
+          <div>
+            <label>Nama Pelanggan</label>
+            <input type="text" id="custName" placeholder="Opsional" />
+          </div>
+          <div>
+            <label>No. WA Pelanggan</label>
+            <input type="tel" id="custWa" placeholder="0812xxxx (opsional)" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h2 class="card-title" style="margin:0;">2. Rincian Barang / Jasa</h2>
+          <button type="button" class="btn btn-soft" id="addItemBtn">+ Baris</button>
+        </div>
+        <div id="itemsContainer"></div>
+
+        <div class="grid-2" style="margin-top:10px;">
+          <div>
+            <label>Diskon</label>
+            <div class="discount-row">
+              <select id="discountType" class="discount-mode">
+                <option value="rp">Rp</option>
+                <option value="pct">%</option>
+              </select>
+              <input type="number" id="discountInput" min="0" step="any" value="0" />
+            </div>
+          </div>
+          <div>
+            <label>Dibayar / DP (Rp)</label>
+            <input type="number" id="paidInput" min="0" value="0" />
+          </div>
+        </div>
+
+        <div style="margin-top:10px;">
+          <label>Catatan</label>
+          <textarea id="notesInput" placeholder="Opsional: info bayar / keterangan"></textarea>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-line"><span>Subtotal</span><strong id="sumSubtotal">Rp 0</strong></div>
+          <div class="summary-line"><span id="sumDiscountLabel">Diskon</span><span id="sumDiscount">- Rp 0</span></div>
+          <div class="summary-line summary-total"><span>Total</span><span id="sumTotal">Rp 0</span></div>
+          <div class="summary-line"><span>Dibayar / DP</span><span id="sumPaid">Rp 0</span></div>
+          <div class="summary-line"><span>Sisa / Kembali</span><strong id="sumRemain">Rp 0</strong></div>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" class="btn btn-primary" id="saveDocBtn">Simpan</button>
+          <button type="button" class="btn" id="newDocBtn">Baru</button>
+          <button type="button" class="btn btn-soft" id="togglePreviewBtn">Preview Kertas</button>
+          <button type="button" class="btn btn-wa" id="sendWaBtn">Kirim WA</button>
+          <button type="button" class="btn" id="printPdfBtn">Print / PDF</button>
+          <button type="button" class="btn btn-soft" id="btPrintBtn">Bluetooth</button>
+        </div>
+
+        <div id="proPromptBox" class="pro-prompt-box hidden">
+          <div>
+            <strong>Lanjut simpan nota tanpa batas?</strong>
+            <div class="tiny-note">Sekali bayar Rp 50.000 via QRIS, tetap offline setelah aktif.</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="goActivateBtn" class="btn btn-primary">Masukkan Kode</button>
+            <a id="promptBuyWaLink" class="btn btn-wa" target="_blank" rel="noopener">Beli via WA</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="paperWrapper" class="paper-wrapper hidden">
+        <div id="docPreview" class="paper-sheet">
+          <div class="watermark-lunas" aria-hidden="true">LUNAS</div>
+          <div id="previewContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="historyTab" class="tab-panel hidden">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h2 class="card-title" style="margin:0;">Riwayat</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <select id="filterStatus" style="width:auto; padding:6px 8px; font-size:0.82rem;">
+              <option value="ALL">Semua Status</option>
+              <option value="Belum Lunas">Belum Lunas</option>
+              <option value="DP">DP</option>
+              <option value="Lunas">Lunas</option>
+            </select>
+            <input type="search" id="searchHistory" placeholder="Cari nomor atau nama..." style="max-width:210px;" />
+          </div>
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <section id="settingsTab" class="tab-panel hidden">
+      <div class="card">
+        <h2 class="card-title">Profil Usaha</h2>
+        <div class="grid-2">
+          <div><label>Nama Usaha</label><input type="text" id="bizName" placeholder="Nama usaha kamu" /></div>
+          <div><label>Kontak / WA</label><input type="text" id="bizContact" placeholder="08xxxx" /></div>
+        </div>
+        <div style="margin-top:10px;"><label>Alamat / Info Bayar</label><textarea id="bizAddress" placeholder="Opsional"></textarea></div>
+        <div class="action-bar"><button type="button" class="btn btn-primary" id="saveBizBtn">Simpan Profil</button></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Lisensi Pro</h2>
+        <div class="grid-2">
+          <div>
+            <label>Kode Lisensi</label>
+            <input type="text" id="licenseInput" placeholder="Contoh: NK-7M4P-9R2X" />
+          </div>
+          <div style="display:flex; align-items:flex-end; gap:8px;">
+            <button type="button" class="btn btn-primary" id="activateLicBtn">Aktifkan</button>
+            <a id="buyLicWaLink" class="btn btn-wa" target="_blank" rel="noopener">Beli via WA (QRIS)</a>
+          </div>
+        </div>
+        <div id="licenseStatusText" class="tiny-note" style="margin-top:8px;"></div>
+
+        <details style="margin-top:12px;">
+          <summary class="tiny-note" style="cursor:pointer;">Cadangkan / Pulihkan Data (JSON)</summary>
+          <div class="action-bar" style="margin-top:8px;">
+            <button type="button" class="btn" id="exportJsonBtn">Simpan Backup</button>
+            <label class="btn" style="margin:0;">
+              Pulihkan Backup
+              <input type="file" id="importJsonInput" accept="application/json" class="hidden" />
+            </label>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzXt_HUpYuFkGU7OeshztVuKXd79Qg2OV0Tlwxf6KxFzB04EEZ-QMbtYRTt_bXJhgcclw/exec";
+    const ADMIN_WA = "6289525806322";
+    const FREE_DOC_LIMIT = 75;
+    const DB_NAME = "NotaKilatDB";
+    const DB_VERSION = 1;
+
+    let db, currentDocId = null, allDocs = [];
+    let bizProfile = { name: "", contact: "", address: "" };
+    let licenseState = { active: false, code: "", activatedAt: "" };
+    let usageMeta = { totalCreated: 0, deviceId: "" };
+    let deferredInstallPrompt = null;
+    let forceShowPaper = false;
+
+    const fmtRp = (n) => "Rp " + Math.round(Number(n) || 0).toLocaleString("id-ID");
+
+    function showToast(m) {
+      const el = document.getElementById("toast");
+      el.textContent = m;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    function openDB() {
+      return new Promise((res, rej) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains("docs")) d.createObjectStore("docs", { keyPath: "id" });
+          if (!d.objectStoreNames.contains("meta")) d.createObjectStore("meta", { keyPath: "key" });
+        };
+        req.onsuccess = () => { db = req.result; res(db); };
+        req.onerror = () => rej(req.error);
+      });
+    }
+
+    function idbPut(s, v) { return new Promise((res, rej) => { const r = db.transaction(s, "readwrite").objectStore(s).put(v); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+    function idbGet(s, k) { return new Promise((res, rej) => { const r = db.transaction(s, "readonly").objectStore(s).get(k); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+    function idbGetAll(s) { return new Promise((res, rej) => { const r = db.transaction(s, "readonly").objectStore(s).getAll(); r.onsuccess = () => res(r.result || []); r.onerror = () => rej(r.error); }); }
+    function idbDelete(s, k) { return new Promise((res, rej) => { const r = db.transaction(s, "readwrite").objectStore(s).delete(k); r.onsuccess = () => res(); r.onerror = () => rej(r.error); }); }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function generateDeviceId() {
+      return "DEV-" + Math.random().toString(36).slice(2, 7).toUpperCase() + "-" + Date.now().toString(36).toUpperCase();
+    }
+
+    function requestAppsScriptJsonp(paramsObj, timeoutMs = 12000) {
+      return new Promise((resolve, reject) => {
+        const cbName = "__nkLicCb_" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
+        const script = document.createElement("script");
+        let settled = false;
+
+        const cleanup = () => {
+          if (window[cbName]) delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        };
+
+        const timer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          reject(new Error("Timeout"));
+        }, timeoutMs);
+
+        window[cbName] = (data) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          cleanup();
+          resolve(data);
+        };
+
+        const qs = new URLSearchParams({ ...paramsObj, callback: cbName });
+        script.src = `${APPS_SCRIPT_URL}?${qs.toString()}`;
+        script.async = true;
+        script.onerror = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          cleanup();
+          reject(new Error("Script load error"));
+        };
+
+        document.body.appendChild(script);
+      });
+    }
+
+    async function activateLicenseViaSheet() {
+      const code = (document.getElementById("licenseInput").value || "").trim().toUpperCase();
+      if (!code) return showToast("Masukkan kode lisensi dulu");
+
+      const btn = document.getElementById("activateLicBtn");
+      btn.disabled = true;
+      btn.textContent = "Mengecek...";
+
+      try {
+        let data = null;
+        try {
+          data = await requestAppsScriptJsonp({ action: "activate", code, device: usageMeta.deviceId });
+        } catch (_) {
+          const url = `${APPS_SCRIPT_URL}?action=activate&code=${encodeURIComponent(code)}&device=${encodeURIComponent(usageMeta.deviceId)}`;
+          const resp = await fetch(url, { method: "GET", cache: "no-store" });
+          data = JSON.parse(await resp.text());
+        }
+
+        if (data && data.ok) {
+          licenseState = { active: true, code, activatedAt: new Date().toISOString().slice(0, 10) };
+          await idbPut("meta", { key: "licenseState", value: licenseState });
+          renderLicenseUI();
+          showToast(data.message || "Lisensi Pro berhasil aktif!");
+        } else {
+          showToast((data && data.message) || "Kode tidak valid");
+        }
+      } catch (err) {
+        showToast("Gagal sinkron lisensi. Pastikan deploy Apps Script akses Anyone & versi baru.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Aktifkan";
+      }
+    }
+
+    function addItemRow(item = { name: "", qty: 1, unit: "pcs", price: 0 }) {
+      const wrap = document.createElement("div");
+      wrap.className = "item-row";
+      wrap.innerHTML = `
+        <div class="item-grid">
+          <div class="full-mobile"><label>Item / Jasa</label><input type="text" class="it-name" value="${escapeHtml(item.name)}" placeholder="Contoh: Jasa servis / Kaos" /></div>
+          <div><label>Qty</label><input type="number" class="it-qty" min="0" step="any" value="${item.qty}" /></div>
+          <div><label>Satuan</label><input type="text" class="it-unit" value="${escapeHtml(item.unit || "")}" placeholder="pcs" /></div>
+          <div><label>Harga</label><input type="number" class="it-price" min="0" value="${item.price}" /></div>
+          <div><button type="button" class="btn btn-danger remove-item-btn">Hapus</button></div>
+        </div>`;
+      wrap.querySelectorAll("input").forEach((i) => i.addEventListener("input", () => { updateCalculations(); renderPreview(); }));
+      wrap.querySelector(".remove-item-btn").addEventListener("click", () => {
+        if (document.querySelectorAll(".item-row").length <= 1) return showToast("Minimal 1 baris");
+        wrap.remove(); updateCalculations(); renderPreview();
+      });
+      document.getElementById("itemsContainer").appendChild(wrap);
+      updateCalculations(); renderPreview();
+    }
+
+    function getItemsFromDom() {
+      return [...document.querySelectorAll(".item-row")].map((r) => {
+        const name = r.querySelector(".it-name").value.trim();
+        const qty = parseFloat(r.querySelector(".it-qty").value) || 0;
+        const unit = r.querySelector(".it-unit").value.trim();
+        const price = parseFloat(r.querySelector(".it-price").value) || 0;
+        return { name, qty, unit, price, subtotal: qty * price };
+      }).filter((it) => it.name || it.subtotal > 0);
+    }
+
+    function getTotals() {
+      const items = getItemsFromDom();
+      const subtotal = items.reduce((a, b) => a + b.subtotal, 0);
+      const discountType = document.getElementById("discountType").value || "rp";
+      const discountRaw = Math.max(0, parseFloat(document.getElementById("discountInput").value) || 0);
+      const discount = discountType === "pct"
+        ? Math.min(subtotal, (subtotal * Math.min(100, discountRaw)) / 100)
+        : Math.min(subtotal, discountRaw);
+      const total = Math.max(0, subtotal - discount);
+      const paid = Math.max(0, parseFloat(document.getElementById("paidInput").value) || 0);
+      return { items, subtotal, discountType, discountRaw, discount, total, paid, remain: total - paid };
+    }
+
+    function updateCalculations() {
+      const { subtotal, discountType, discountRaw, discount, total, paid, remain } = getTotals();
+      document.getElementById("sumSubtotal").textContent = fmtRp(subtotal);
+      document.getElementById("sumDiscountLabel").textContent = discountType === "pct" && discountRaw > 0 ? `Diskon (${discountRaw}%)` : "Diskon";
+      document.getElementById("sumDiscount").textContent = "- " + fmtRp(discount);
+      document.getElementById("sumTotal").textContent = fmtRp(total);
+      document.getElementById("sumPaid").textContent = fmtRp(paid);
+      document.getElementById("sumRemain").textContent = remain < 0 ? "Kembali " + fmtRp(Math.abs(remain)) : fmtRp(remain);
+    }
+
+    function getDocPayload() {
+      const t = getTotals();
+      return {
+        id: currentDocId || ("doc_" + Date.now()),
+        type: document.getElementById("docType").value,
+        number: document.getElementById("docNumber").value.trim() || "INV-001",
+        date: document.getElementById("docDate").value || new Date().toISOString().slice(0, 10),
+        dueDate: document.getElementById("docDueDate").value || "",
+        status: document.getElementById("docStatus").value,
+        paymentMethod: document.getElementById("paymentMethod").value || "Cash",
+        custName: document.getElementById("custName").value.trim(),
+        custWa: document.getElementById("custWa").value.trim(),
+        notes: document.getElementById("notesInput").value.trim(),
+        discountType: t.discountType,
+        discountRaw: t.discountRaw,
+        discount: t.discount,
+        paid: t.paid,
+        items: t.items,
+        subtotal: t.subtotal,
+        total: t.total,
+        remain: t.remain,
+        updatedAt: Date.now()
+      };
+    }
+
+    function hasStartedFilling(doc) {
+      return Boolean(doc.custName || doc.custWa || doc.dueDate || doc.notes || doc.subtotal > 0 || doc.discount > 0 || doc.paid > 0 || doc.status !== "Belum Lunas");
+    }
+
+    function renderPreview() {
+      const doc = getDocPayload();
+      const wrapper = document.getElementById("paperWrapper");
+      const shouldShow = forceShowPaper || hasStartedFilling(doc);
+      wrapper.classList.toggle("hidden", !shouldShow);
+      if (!shouldShow) return;
+
+      document.getElementById("docPreview").classList.toggle("is-lunas", doc.status === "Lunas");
+      const rowsHtml = doc.items.length
+        ? doc.items.map((it) => `<tr><td>${escapeHtml(it.name || "-")}</td><td class="num">${it.qty} ${escapeHtml(it.unit)}</td><td class="num">${fmtRp(it.price)}</td><td class="num">${fmtRp(it.subtotal)}</td></tr>`).join("")
+        : `<tr><td colspan="4" style="text-align:center; color:var(--muted);">Belum ada rincian</td></tr>`;
+
+      const discLabel = doc.discountType === "pct" && doc.discountRaw > 0 ? `Diskon (${doc.discountRaw}%)` : "Diskon";
+
+      document.getElementById("previewContent").innerHTML = `
+        <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; border-bottom:1px dashed #d5cfb8; padding-bottom:8px;">
+          <div>
+            <div style="font-weight:800; font-size:1.02rem;">${escapeHtml(bizProfile.name || "NAMA USAHA")}</div>
+            <div style="font-size:0.8rem; color:var(--muted);">${escapeHtml(bizProfile.contact || "")}</div>
+            <div style="font-size:0.78rem; color:var(--muted); white-space:pre-line;">${escapeHtml(bizProfile.address || "")}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:800; color:var(--primary); font-size:1rem;">${doc.type}</div>
+            <div style="font-size:0.84rem;">No: <strong>${escapeHtml(doc.number)}</strong></div>
+            <div style="font-size:0.8rem; color:var(--muted);">Tgl: ${escapeHtml(doc.date)}</div>
+            ${doc.dueDate ? `<div style="font-size:0.8rem; color:var(--muted);">Tempo: ${escapeHtml(doc.dueDate)}</div>` : ""}
+            <div style="font-size:0.8rem;">Status: <strong>${escapeHtml(doc.status)}</strong> • ${escapeHtml(doc.paymentMethod)}</div>
+          </div>
+        </div>
+        <div style="margin:8px 0; font-size:0.85rem;"><strong>Kepada:</strong> ${escapeHtml(doc.custName || "Pelanggan Umum")}${doc.custWa ? " • " + escapeHtml(doc.custWa) : ""}</div>
+        <table class="doc-table"><thead><tr><th>Item / Jasa</th><th class="num">Qty</th><th class="num">Harga</th><th class="num">Jumlah</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+        <div style="max-width:270px; margin-left:auto; font-size:0.86rem;">
+          <div class="summary-line"><span>Subtotal</span><span>${fmtRp(doc.subtotal)}</span></div>
+          ${doc.discount > 0 ? `<div class="summary-line"><span>${escapeHtml(discLabel)}</span><span>- ${fmtRp(doc.discount)}</span></div>` : ""}
+          <div class="summary-line summary-total"><span>Total</span><span>${fmtRp(doc.total)}</span></div>
+          <div class="summary-line"><span>Dibayar / DP</span><span>${fmtRp(doc.paid)}</span></div>
+          <div class="summary-line"><span>${doc.remain < 0 ? "Kembalian" : "Sisa"}</span><strong>${fmtRp(Math.abs(doc.remain))}</strong></div>
+        </div>
+        ${doc.notes ? `<div style="margin-top:10px; font-size:0.8rem; color:var(--muted); border-top:1px dashed #d5cfb8; padding-top:6px; white-space:pre-line;">${escapeHtml(doc.notes)}</div>` : ""}`;
+    }
+
+    function openPrintView() {
+      forceShowPaper = true;
+      renderPreview();
+      setTimeout(() => window.print(), 80);
+    }
+
+    function sendToWhatsApp() {
+      const doc = getDocPayload();
+      let digits = (doc.custWa || "").replace(/\D/g, "");
+      if (digits.startsWith("0")) digits = "62" + digits.slice(1);
+      const itemsText = doc.items.length
+        ? doc.items.map((i, idx) => `${idx + 1}. ${i.name || "Item"} (${i.qty}${i.unit ? " " + i.unit : ""}) = ${fmtRp(i.subtotal)}`).join("\n")
+        : "- Rincian sesuai kesepakatan";
+      const discText = doc.discount > 0
+        ? (doc.discountType === "pct" ? `Diskon (${doc.discountRaw}%): -${fmtRp(doc.discount)}` : `Diskon: -${fmtRp(doc.discount)}`)
+        : "";
+      const msg = [
+        `*${doc.type} - ${bizProfile.name || "Usaha Kami"}*`,
+        `No: *${doc.number}* | Tgl: ${doc.date}`,
+        doc.dueDate ? `Tempo: ${doc.dueDate}` : "",
+        doc.custName ? `Kepada: ${doc.custName}` : "",
+        `Status: *${doc.status}* (${doc.paymentMethod})`,
+        "------------------",
+        itemsText,
+        "------------------",
+        discText,
+        `*Total: ${fmtRp(doc.total)}*`,
+        `Dibayar/DP: ${fmtRp(doc.paid)}`,
+        doc.remain > 0 ? `Sisa: *${fmtRp(doc.remain)}*` : "",
+        doc.notes ? `\nCatatan: ${doc.notes}` : ""
+      ].filter(Boolean).join("\n");
+      window.open(digits ? `https://wa.me/${digits}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    }
+
+    function buildThermalText(doc) {
+      const l = [(bizProfile.name || "NOTAKILAT").toUpperCase()];
+      if (bizProfile.contact) l.push(bizProfile.contact);
+      l.push("--------------------------------", `${doc.type}: ${doc.number}`, `Tgl   : ${doc.date}`);
+      if (doc.dueDate) l.push(`Tempo : ${doc.dueDate}`);
+      l.push(`Status: ${doc.status.toUpperCase()} (${doc.paymentMethod})`);
+      if (doc.custName) l.push(`Plg   : ${doc.custName}`);
+      l.push("--------------------------------");
+      doc.items.forEach((it) => l.push(`${it.name || "Item"}`, `  ${it.qty}${it.unit ? " " + it.unit : ""} x ${fmtRp(it.price)} = ${fmtRp(it.subtotal)}`));
+      l.push("--------------------------------");
+      if (doc.discount > 0) l.push(`Diskon : -${fmtRp(doc.discount)}`);
+      l.push(`TOTAL  : ${fmtRp(doc.total)}`, `BAYAR  : ${fmtRp(doc.paid)}`, `${doc.remain < 0 ? "KEMBALI" : "SISA"}   : ${fmtRp(Math.abs(doc.remain))}`);
+      if (doc.status === "Lunas") l.push("", "*** LUNAS ***");
+      if (doc.notes) l.push("--------------------------------", doc.notes);
+      return l.join("\n") + "\n\n\n";
+    }
+
+    async function handleBluetoothPrint() {
+      const doc = getDocPayload();
+      const plain = buildThermalText(doc);
+      try {
+        if (!navigator.bluetooth || !navigator.bluetooth.requestDevice) throw new Error("No WebBT");
+        const device = await navigator.bluetooth.requestDevice({
+          acceptAllDevices: true,
+          optionalServices: ["000018f0-0000-1000-8000-00805f9b34fb", "e7810a71-73ae-499d-8c15-faa9aef0c3f2", "49535343-fe7d-4ae5-8fa9-9fafd205e455"]
+        });
+        const server = await device.gatt.connect();
+        const services = await server.getPrimaryServices();
+        const enc = new TextEncoder();
+        const bytes = enc.encode("\x1b\x40" + plain.replace(/[^\x20-\x7E\n]/g, " "));
+        for (const s of services) {
+          const chars = await s.getCharacteristics();
+          for (const ch of chars) {
+            if (ch.properties.writeWithoutResponse || ch.properties.write) {
+              for (let i = 0; i < bytes.length; i += 100) {
+                const chunk = bytes.slice(i, i + 100);
+                if (ch.properties.writeWithoutResponse && ch.writeValueWithoutResponse) await ch.writeValueWithoutResponse(chunk);
+                else await ch.writeValue(chunk);
+              }
+              return showToast("Terkirim ke printer Bluetooth");
+            }
+          }
+        }
+      } catch (_) {}
+      if (confirm("Cetak Bluetooth langsung gagal/tidak didukung.\nCoba lewat RawBT (OK), atau Print / PDF (Batal)?")) {
+        window.location.href = "rawbt:base64," + btoa(unescape(encodeURIComponent(plain)));
+      } else {
+        openPrintView();
+      }
+    }
+
+    async function saveCurrentDoc() {
+      const doc = getDocPayload();
+      const isExisting = allDocs.some((d) => d.id === doc.id);
+      const promptBox = document.getElementById("proPromptBox");
+
+      if (!licenseState.active && !isExisting && usageMeta.totalCreated >= FREE_DOC_LIMIT) {
+        promptBox.classList.remove("hidden");
+        return showToast("Aktifkan Pro untuk lanjut simpan nota");
+      }
+
+      promptBox.classList.add("hidden");
+      await idbPut("docs", doc);
+      currentDocId = doc.id;
+
+      if (!isExisting) {
+        usageMeta.totalCreated += 1;
+        await idbPut("meta", { key: "usageMeta", value: usageMeta });
+      }
+
+      await refreshHistory();
+      renderLicenseUI();
+      showToast("Tersimpan");
+    }
+
+    function resetFormForNewDoc() {
+      currentDocId = null;
+      forceShowPaper = false;
+      document.getElementById("docType").value = "INVOICE";
+      document.getElementById("docNumber").value = "INV-" + String(usageMeta.totalCreated + 1).padStart(3, "0");
+      document.getElementById("docDate").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("docDueDate").value = "";
+      document.getElementById("docStatus").value = "Belum Lunas";
+      document.getElementById("paymentMethod").value = "Cash";
+      document.getElementById("custName").value = "";
+      document.getElementById("custWa").value = "";
+      document.getElementById("discountType").value = "rp";
+      document.getElementById("discountInput").value = 0;
+      document.getElementById("paidInput").value = 0;
+      document.getElementById("notesInput").value = "";
+      document.getElementById("itemsContainer").innerHTML = "";
+      addItemRow({ name: "", qty: 1, unit: "pcs", price: 0 });
+    }
+
+    async function refreshHistory() {
+      allDocs = await idbGetAll("docs");
+      allDocs.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      document.getElementById("histCount").textContent = allDocs.length;
+      renderHistoryList();
+    }
+
+    function renderHistoryList() {
+      const q = (document.getElementById("searchHistory").value || "").toLowerCase().trim();
+      const st = document.getElementById("filterStatus").value || "ALL";
+      const list = allDocs.filter((d) => {
+        const matchText = (d.number || "").toLowerCase().includes(q) || (d.custName || "").toLowerCase().includes(q);
+        const matchStatus = st === "ALL" || d.status === st;
+        return matchText && matchStatus;
+      });
+      document.getElementById("historyList").innerHTML = list.length ? list.map((d) => `
+        <div class="history-item">
+          <div><strong>${escapeHtml(d.number)}</strong> • ${escapeHtml(d.type)}<div style="font-size:0.82rem; color:var(--muted);">${escapeHtml(d.custName || "Umum")} • ${escapeHtml(d.date)} • <strong>${escapeHtml(d.status)}</strong> • ${escapeHtml(d.paymentMethod || "Cash")}</div><div style="font-weight:700; color:var(--primary);">${fmtRp(d.total)}</div></div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft" onclick="onOpenDoc('${d.id}')">Buka</button>
+            <button type="button" class="btn" onclick="onDuplicateDoc('${d.id}')">Salin</button>
+            <button type="button" class="btn btn-danger" onclick="onDeleteDoc('${d.id}')">Hapus</button>
+          </div>
+        </div>`).join("") : `<p style="color:var(--muted); font-size:0.88rem;">Belum ada riwayat.</p>`;
+    }
+
+    function applyDocToForm(d, asNewCopy = false) {
+      currentDocId = asNewCopy ? null : d.id;
+      forceShowPaper = true;
+      document.getElementById("docType").value = d.type;
+      document.getElementById("docNumber").value = asNewCopy ? ("INV-" + String(usageMeta.totalCreated + 1).padStart(3, "0")) : d.number;
+      document.getElementById("docDate").value = asNewCopy ? new Date().toISOString().slice(0, 10) : d.date;
+      document.getElementById("docDueDate").value = d.dueDate || "";
+      document.getElementById("docStatus").value = asNewCopy ? "Belum Lunas" : d.status;
+      document.getElementById("paymentMethod").value = d.paymentMethod || "Cash";
+      document.getElementById("custName").value = d.custName || "";
+      document.getElementById("custWa").value = d.custWa || "";
+      document.getElementById("discountType").value = d.discountType || "rp";
+      document.getElementById("discountInput").value = d.discountType === "pct" ? (d.discountRaw || 0) : (d.discount || 0);
+      document.getElementById("paidInput").value = asNewCopy ? 0 : (d.paid || 0);
+      document.getElementById("notesInput").value = d.notes || "";
+      document.getElementById("itemsContainer").innerHTML = "";
+      (d.items && d.items.length ? d.items : [{ name: "", qty: 1, unit: "pcs", price: 0 }]).forEach(addItemRow);
+      switchTab("formTab");
+    }
+
+    window.onOpenDoc = (id) => {
+      const d = allDocs.find((x) => x.id === id);
+      if (d) applyDocToForm(d, false);
+    };
+
+    window.onDuplicateDoc = (id) => {
+      const d = allDocs.find((x) => x.id === id);
+      if (d) {
+        applyDocToForm(d, true);
+        showToast("Nota disalin sebagai draft baru");
+      }
+    };
+
+    window.onDeleteDoc = async (id) => {
+      if (!confirm("Hapus dokumen ini?")) return;
+      await idbDelete("docs", id);
+      if (currentDocId === id) currentDocId = null;
+      await refreshHistory();
+    };
+
+    function renderLicenseUI() {
+      const statusEl = document.getElementById("licenseStatusText");
+      const proTag = document.getElementById("proTag");
+      if (licenseState.active) {
+        proTag.classList.remove("hidden");
+        statusEl.textContent = "Status: PRO AKTIF";
+        document.getElementById("proPromptBox").classList.add("hidden");
+      } else {
+        proTag.classList.add("hidden");
+        statusEl.textContent = "Status: Gratis";
+      }
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
+      document.getElementById(tabId).classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+    }
+
+    function updateNetworkPill() {
+      const pill = document.getElementById("netPill");
+      if (navigator.onLine) {
+        pill.textContent = "Online";
+        pill.classList.remove("offline");
+      } else {
+        pill.textContent = "Offline";
+        pill.classList.add("offline");
+      }
+    }
+
+    function setInstalledState() {
+      const btn = document.getElementById("headerInstallBtn");
+      btn.textContent = "Terpasang";
+      btn.classList.add("installed");
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      setInstalledState();
+      showToast("Aplikasi terpasang");
+    });
+
+    (async function init() {
+      updateNetworkPill();
+      window.addEventListener("online", updateNetworkPill);
+      window.addEventListener("offline", updateNetworkPill);
+
+      if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone) {
+        setInstalledState();
+      }
+
+      document.getElementById("headerInstallBtn").addEventListener("click", async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const res = await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          if (res && res.outcome === "accepted") setInstalledState();
+          return;
+        }
+        showToast("Gunakan menu ⋮ browser lalu pilih Install app / Tambahkan ke layar utama");
+      });
+
+      document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+      ["docType","docNumber","docDate","docDueDate","docStatus","paymentMethod","custName","custWa","discountType","discountInput","paidInput","notesInput"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", () => { updateCalculations(); renderPreview(); });
+        document.getElementById(id).addEventListener("change", () => { updateCalculations(); renderPreview(); });
+      });
+
+      document.getElementById("togglePreviewBtn").addEventListener("click", () => {
+        forceShowPaper = !forceShowPaper;
+        renderPreview();
+      });
+      document.getElementById("addItemBtn").addEventListener("click", () => addItemRow());
+      document.getElementById("saveDocBtn").addEventListener("click", saveCurrentDoc);
+      document.getElementById("newDocBtn").addEventListener("click", resetFormForNewDoc);
+      document.getElementById("sendWaBtn").addEventListener("click", sendToWhatsApp);
+      document.getElementById("printPdfBtn").addEventListener("click", openPrintView);
+      document.getElementById("btPrintBtn").addEventListener("click", handleBluetoothPrint);
+      document.getElementById("searchHistory").addEventListener("input", renderHistoryList);
+      document.getElementById("filterStatus").addEventListener("change", renderHistoryList);
+
+      document.getElementById("goActivateBtn").addEventListener("click", () => {
+        switchTab("settingsTab");
+        setTimeout(() => document.getElementById("licenseInput").focus(), 100);
+      });
+
+      document.getElementById("saveBizBtn").addEventListener("click", async () => {
+        bizProfile = {
+          name: document.getElementById("bizName").value.trim(),
+          contact: document.getElementById("bizContact").value.trim(),
+          address: document.getElementById("bizAddress").value.trim()
+        };
+        await idbPut("meta", { key: "bizProfile", value: bizProfile });
+        renderPreview();
+        showToast("Profil disimpan");
+      });
+
+      document.getElementById("activateLicBtn").addEventListener("click", activateLicenseViaSheet);
+
+      document.getElementById("exportJsonBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ bizProfile, licenseState, docs: allDocs }, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "backup-notakilat.json";
+        a.click();
+      });
+
+      document.getElementById("importJsonInput").addEventListener("change", async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const d = JSON.parse(await f.text());
+        if (Array.isArray(d.docs)) for (const x of d.docs) if (x && x.id) await idbPut("docs", x);
+        if (d.bizProfile) { bizProfile = d.bizProfile; await idbPut("meta", { key: "bizProfile", value: bizProfile }); }
+        if (d.licenseState) { licenseState = d.licenseState; await idbPut("meta", { key: "licenseState", value: licenseState }); }
+        await refreshHistory(); renderLicenseUI(); renderPreview();
+        showToast("Data dipulihkan");
+      });
+
+      const waMsg = encodeURIComponent("Halo kak, saya mau beli kode lisensi Pro NotaKilat (Rp 50.000). Boleh kirim QRIS-nya?");
+      document.getElementById("buyLicWaLink").href = "https://wa.me/" + ADMIN_WA + "?text=" + waMsg;
+      document.getElementById("promptBuyWaLink").href = "https://wa.me/" + ADMIN_WA + "?text=" + waMsg;
+
+      document.getElementById("docDate").value = new Date().toISOString().slice(0, 10);
+      addItemRow({ name: "", qty: 1, unit: "pcs", price: 0 });
+
+      try {
+        await openDB();
+        const sb = await idbGet("meta", "bizProfile");
+        if (sb && sb.value) {
+          bizProfile = sb.value;
+          document.getElementById("bizName").value = bizProfile.name || "";
+          document.getElementById("bizContact").value = bizProfile.contact || "";
+          document.getElementById("bizAddress").value = bizProfile.address || "";
+        }
+        const sl = await idbGet("meta", "licenseState");
+        if (sl && sl.value) licenseState = sl.value;
+
+        const su = await idbGet("meta", "usageMeta");
+        if (su && su.value) usageMeta = su.value;
+        if (!usageMeta.deviceId) {
+          usageMeta.deviceId = generateDeviceId();
+          await idbPut("meta", { key: "usageMeta", value: usageMeta });
+        }
+
+        await refreshHistory();
+      } catch (_) {}
+
+      document.getElementById("docNumber").value = "INV-" + String(usageMeta.totalCreated + 1).padStart(3, "0");
+      renderLicenseUI();
+      renderPreview();
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>

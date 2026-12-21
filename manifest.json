@@ -1,6 +1,6 @@
 {
-  "name": "NotaKilat",
-  "short_name": "NotaKilat",
+  "name": "NotaPraktis",
+  "short_name": "NotaPraktis",
   "description": "Buat invoice dan kwitansi otomatis offline/online dengan cetak Bluetooth, PDF, dan kirim WA.",
   "start_url": "./",
   "scope": "./",

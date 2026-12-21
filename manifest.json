@@ -9,14 +9,14 @@
   "theme_color": "#235327",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23235327'/%3E%3Crect x='42' y='34' width='108' height='124' rx='10' fill='%23fffef9'/%3E%3Cline x1='62' y1='66' x2='130' y2='66' stroke='%23235327' stroke-width='8' stroke-linecap='round'/%3E%3Cline x1='62' y1='94' x2='118' y2='94' stroke='%235e6960' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='62' y1='120' x2='102' y2='120' stroke='%235e6960' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E",
+      "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml"
+      "type": "image/png"
     },
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23235327'/%3E%3Crect x='112' y='90' width='288' height='332' rx='26' fill='%23fffef9'/%3E%3Cline x1='164' y1='176' x2='348' y2='176' stroke='%23235327' stroke-width='20' stroke-linecap='round'/%3E%3Cline x1='164' y1='250' x2='316' y2='250' stroke='%235e6960' stroke-width='18' stroke-linecap='round'/%3E%3Cline x1='164' y1='320' x2='272' y2='320' stroke='%235e6960' stroke-width='18' stroke-linecap='round'/%3E%3C/svg%3E",
+      "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml"
+      "type": "image/png"
     }
   ]
 }

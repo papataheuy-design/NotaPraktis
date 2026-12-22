@@ -1,8 +1,10 @@
-const CACHE_NAME = "notakilat-v8";
+const CACHE_NAME = "notapraktis-v9";
 const ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json"
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -27,7 +29,12 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
 
-  if (url.hostname.includes("script.google.com") || url.hostname.includes("script.googleusercontent.com")) {
+  if (
+    url.hostname.includes("script.google.com") ||
+    url.hostname.includes("script.googleusercontent.com") ||
+    url.hostname.includes("googletagmanager.com") ||
+    url.hostname.includes("google-analytics.com")
+  ) {
     return;
   }
 

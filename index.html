@@ -381,6 +381,98 @@
       opacity: 0.9;
     }
 
+
+    .pro-stats-card {
+      background: linear-gradient(135deg, #f4faf5 0%, #ffffff 100%);
+      border: 1px solid #c5dec9;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .mini-chart {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 112px;
+      padding: 10px 8px 6px;
+      background: #f9fbf9;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .chart-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 4px;
+    }
+
+    .chart-bar-wrap {
+      width: 100%;
+      max-width: 28px;
+      height: 68px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: #eaf1eb;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .chart-bar {
+      width: 100%;
+      background: var(--primary);
+      border-radius: 6px 6px 0 0;
+      min-height: 3px;
+      transition: height 0.25s ease;
+    }
+
+    .chart-amt {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .chart-lbl {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .btn-locked {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
     .toast {
       position: fixed;
       bottom: 82px;
@@ -460,24 +552,6 @@
             <label>Jatuh Tempo (Opsional)</label>
             <input type="date" id="docDueDate" />
           </div>
-          <div>
-            <label>Status</label>
-            <select id="docStatus">
-              <option value="Belum Lunas">Belum Lunas</option>
-              <option value="DP">DP</option>
-              <option value="Lunas">Lunas</option>
-            </select>
-          </div>
-          <div>
-            <label>Metode Pembayaran</label>
-            <select id="paymentMethod">
-              <option value="Cash">Cash</option>
-              <option value="Transfer">Transfer</option>
-              <option value="QRIS">QRIS</option>
-              <option value="E-Wallet">E-Wallet</option>
-              <option value="Lainnya">Lainnya</option>
-            </select>
-          </div>
         </div>
 
         <div class="grid-2" style="margin-top:10px;">
@@ -514,6 +588,24 @@
             <label>Dibayar / DP (Rp)</label>
             <input type="number" id="paidInput" min="0" value="0" />
           </div>
+          <div>
+            <label>Status</label>
+            <select id="docStatus">
+              <option value="Belum Lunas">Belum Lunas</option>
+              <option value="DP">DP</option>
+              <option value="Lunas">Lunas</option>
+            </select>
+          </div>
+          <div>
+            <label>Metode Pembayaran</label>
+            <select id="paymentMethod">
+              <option value="Cash">Cash</option>
+              <option value="Transfer">Transfer</option>
+              <option value="QRIS">QRIS</option>
+              <option value="E-Wallet">E-Wallet</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
         </div>
 
         <div style="margin-top:10px;">
@@ -531,8 +623,6 @@
 
         <div class="action-bar">
           <button type="button" class="btn btn-primary" id="saveDocBtn">Simpan</button>
-          <button type="button" class="btn" id="newDocBtn">Baru</button>
-          <button type="button" class="btn btn-soft" id="togglePreviewBtn">Preview Kertas</button>
           <button type="button" class="btn btn-wa" id="sendWaBtn">Kirim WA</button>
           <button type="button" class="btn" id="printPdfBtn">Print / PDF</button>
           <button type="button" class="btn btn-soft" id="btPrintBtn">Bluetooth</button>
@@ -559,6 +649,32 @@
     </section>
 
     <section id="historyTab" class="tab-panel hidden">
+      <div id="proStatsCard" class="card pro-stats-card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <h2 class="card-title" style="margin:0;">Statistik Omzet (6 Bulan Terakhir)</h2>
+          <span class="pro-tag">PRO</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Total Omzet</div>
+            <div class="stat-val" id="statTotalOmzet">Rp 0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Sudah Lunas</div>
+            <div class="stat-val" id="statTotalLunas">Rp 0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Piutang / Sisa</div>
+            <div class="stat-val" id="statTotalPiutang" style="color:var(--danger);">Rp 0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Nota</div>
+            <div class="stat-val" id="statTotalDocs">0</div>
+          </div>
+        </div>
+        <div id="proMiniChart" class="mini-chart"></div>
+      </div>
+
       <div class="card">
         <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <h2 class="card-title" style="margin:0;">Riwayat</h2>
@@ -970,7 +1086,8 @@
 
       await refreshHistory();
       renderLicenseUI();
-      showToast("Tersimpan");
+      resetFormForNewDoc();
+      showToast("Tersimpan & siap buat nota baru");
     }
 
     function resetFormForNewDoc() {
@@ -992,16 +1109,68 @@
       addItemRow({ name: "", qty: 1, unit: "pcs", price: 0 });
     }
 
+    function formatCompactRp(v) {
+      const n = Math.round(Number(v) || 0);
+      if (n >= 1000000) return (n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1) + "jt";
+      if (n >= 1000) return Math.round(n / 1000) + "rb";
+      return String(n);
+    }
+
+    function renderProStats() {
+      const card = document.getElementById("proStatsCard");
+      if (!card) return;
+      if (!licenseState.active) {
+        card.classList.add("hidden");
+        return;
+      }
+      card.classList.remove("hidden");
+
+      const totalOmzet = allDocs.reduce((acc, d) => acc + (Number(d.total) || 0), 0);
+      const totalLunas = allDocs.filter((d) => d.status === "Lunas").reduce((acc, d) => acc + (Number(d.total) || 0), 0);
+      const totalPiutang = allDocs.reduce((acc, d) => acc + Math.max(0, Number(d.remain) || 0), 0);
+
+      document.getElementById("statTotalOmzet").textContent = fmtRp(totalOmzet);
+      document.getElementById("statTotalLunas").textContent = fmtRp(totalLunas);
+      document.getElementById("statTotalPiutang").textContent = fmtRp(totalPiutang);
+      document.getElementById("statTotalDocs").textContent = allDocs.length + " nota";
+
+      const monthNames = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+      const now = new Date();
+      const buckets = [];
+      for (let i = 5; i >= 0; i--) {
+        const dt = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const ym = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0");
+        buckets.push({ ym, label: monthNames[dt.getMonth()], total: 0 });
+      }
+      allDocs.forEach((d) => {
+        const ym = (d.date || "").slice(0, 7);
+        const b = buckets.find((x) => x.ym === ym);
+        if (b) b.total += Number(d.total) || 0;
+      });
+      const maxVal = Math.max(1, ...buckets.map((b) => b.total));
+      document.getElementById("proMiniChart").innerHTML = buckets.map((b) => {
+        const pct = b.total > 0 ? Math.max(8, Math.round((b.total / maxVal) * 100)) : 4;
+        return `
+          <div class="chart-col" title="${b.label}: ${fmtRp(b.total)}">
+            <div class="chart-amt">${b.total > 0 ? formatCompactRp(b.total) : "0"}</div>
+            <div class="chart-bar-wrap"><div class="chart-bar" style="height:${pct}%;"></div></div>
+            <div class="chart-lbl">${b.label}</div>
+          </div>`;
+      }).join("");
+    }
+
     async function refreshHistory() {
       allDocs = await idbGetAll("docs");
       allDocs.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
       document.getElementById("histCount").textContent = allDocs.length;
+      renderProStats();
       renderHistoryList();
     }
 
     function renderHistoryList() {
       const q = (document.getElementById("searchHistory").value || "").toLowerCase().trim();
       const st = document.getElementById("filterStatus").value || "ALL";
+      const canDelete = Boolean(licenseState.active);
       const list = allDocs.filter((d) => {
         const matchText = (d.number || "").toLowerCase().includes(q) || (d.custName || "").toLowerCase().includes(q);
         const matchStatus = st === "ALL" || d.status === st;
@@ -1013,7 +1182,7 @@
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" class="btn btn-soft" onclick="onOpenDoc('${d.id}')">Buka</button>
             <button type="button" class="btn" onclick="onDuplicateDoc('${d.id}')">Salin</button>
-            <button type="button" class="btn btn-danger" onclick="onDeleteDoc('${d.id}')">Hapus</button>
+            <button type="button" class="btn btn-danger ${canDelete ? "" : "btn-locked"}" ${canDelete ? "" : 'disabled aria-disabled="true" title="Khusus pengguna Pro"'} onclick="onDeleteDoc('${d.id}')">${canDelete ? "Hapus" : "Hapus (Pro)"}</button>
           </div>
         </div>`).join("") : `<p style="color:var(--muted); font-size:0.88rem;">Belum ada riwayat.</p>`;
     }
@@ -1052,6 +1221,7 @@
     };
 
     window.onDeleteDoc = async (id) => {
+      if (!licenseState.active) return showToast("Fitur hapus riwayat khusus pengguna Pro");
       if (!confirm("Hapus dokumen ini?")) return;
       await idbDelete("docs", id);
       if (currentDocId === id) currentDocId = null;
@@ -1069,6 +1239,8 @@
         proTag.classList.add("hidden");
         statusEl.textContent = "Status: Gratis";
       }
+      renderProStats();
+      renderHistoryList();
     }
 
     function switchTab(tabId) {
@@ -1131,13 +1303,8 @@
         document.getElementById(id).addEventListener("change", () => { updateCalculations(); renderPreview(); });
       });
 
-      document.getElementById("togglePreviewBtn").addEventListener("click", () => {
-        forceShowPaper = !forceShowPaper;
-        renderPreview();
-      });
       document.getElementById("addItemBtn").addEventListener("click", () => addItemRow());
       document.getElementById("saveDocBtn").addEventListener("click", saveCurrentDoc);
-      document.getElementById("newDocBtn").addEventListener("click", resetFormForNewDoc);
       document.getElementById("sendWaBtn").addEventListener("click", sendToWhatsApp);
       document.getElementById("printPdfBtn").addEventListener("click", openPrintView);
       document.getElementById("btPrintBtn").addEventListener("click", handleBluetoothPrint);

@@ -1,4 +1,4 @@
-const CACHE_NAME = "notapraktis-v9";
+const CACHE_NAME = "notakilat-v10";
 const ASSETS = [
   "./",
   "./index.html",
@@ -9,7 +9,7 @@ const ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
   );
   self.skipWaiting();
 });
@@ -29,11 +29,17 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
 
+  // TRACKING PWA - BARU: jangan pernah cache / blokir request tracking & lisensi
+  // Biar event pwa_visit / pwa_installed tetap terkirim ke GA4 & GTM
   if (
     url.hostname.includes("script.google.com") ||
     url.hostname.includes("script.googleusercontent.com") ||
     url.hostname.includes("googletagmanager.com") ||
-    url.hostname.includes("google-analytics.com")
+    url.hostname.includes("googletagmanager.com") ||
+    url.hostname.includes("google-analytics.com") ||
+    url.hostname.includes("analytics.google.com") ||
+    url.hostname.includes("www.google-analytics.com") ||
+    url.hostname.includes("region1.google-analytics.com")
   ) {
     return;
   }

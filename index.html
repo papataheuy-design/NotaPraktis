@@ -30,6 +30,7 @@
     .cross-sell-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;margin:10px 0;border-radius:9px;background:#eaf3eb;border:1px solid #c9decb;font-size:.78rem;color:#1c3521}
     .cross-sell-info{display:flex;align-items:center;gap:9px;min-width:0}
     .cross-sell-img{width:34px;height:34px;border-radius:7px;object-fit:cover;flex-shrink:0;border:1px solid #c9decb;background:#fff}
+    .promo-badge{display:inline-block;background:var(--primary);color:#fff;font-size:.66rem;font-weight:800;padding:1px 6px;border-radius:999px;margin-right:6px;vertical-align:middle}
     .cross-sell-btn{text-decoration:none;background:var(--primary);color:#fff;padding:5px 10px;border-radius:6px;font-size:.74rem;font-weight:700;white-space:nowrap;flex-shrink:0}
     .promo-slot{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
     .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
@@ -150,19 +151,20 @@
     function idbDelete(s,k){ return new Promise((res,rej)=>{ const r=db.transaction(s,"readwrite").objectStore(s).delete(k); r.onsuccess=()=>res(); r.onerror=()=>rej(r.error); }); }
     function escapeHtml(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
     function generateDeviceId(){ return "DEV-"+Math.random().toString(36).slice(2,7).toUpperCase()+"-"+Date.now().toString(36).toUpperCase(); }
+    function parseUrlFromText(txt){ const m=String(txt||"").match(/https?:\/\/[^\s|]+/i); return m?m[0]:""; }
     function requestJsonp(baseUrl, paramsObj, timeoutMs=12000){ return new Promise((resolve,reject)=>{ const cbName="__nkCb_"+Date.now()+"_"+Math.floor(Math.random()*1e6); const script=document.createElement("script"); let settled=false; const cleanup=()=>{ if(window[cbName]) delete window[cbName]; if(script.parentNode) script.parentNode.removeChild(script); }; const timer=setTimeout(()=>{ if(settled) return; settled=true; cleanup(); reject(new Error("Timeout")); },timeoutMs); window[cbName]=(data)=>{ if(settled) return; settled=true; clearTimeout(timer); cleanup(); resolve(data); }; const qs=new URLSearchParams({...paramsObj, callback:cbName}); script.src=`${baseUrl}?${qs.toString()}`; script.async=true; script.onerror=()=>{ if(settled) return; settled=true; clearTimeout(timer); cleanup(); reject(new Error("Script load error")); }; document.body.appendChild(script); }); }
     function normalizePromoItems(raw){
-      const list = Array.isArray(raw) ? raw : (raw && (Array.isArray(raw.items) ? raw.items : Array.isArray(raw.data) ? raw.data : []));
       const out = [];
-      const parseUrlFromText = (str) => { const m = String(str || "").match(/https?:\/\/[^\s|]+/i); return m ? m[0] : ""; };
-      const pushSlot = (title, desc, cta, url, image) => {
+      const list = Array.isArray(raw) ? raw : (raw && (Array.isArray(raw.items) ? raw.items : Array.isArray(raw.data) ? raw.data : []));
+      const pushSlot = (title, desc, cta, url, image, badge) => {
         const t = String(title || "").trim();
         const d = String(desc || "").trim();
         const u = String(url || parseUrlFromText(d) || "").trim();
         const c = String(cta || "Lihat").trim();
         const img = String(image || "").trim();
+        const b = String(badge || "").trim();
         if(!t && !d) return;
-        out.push({ title: t, desc: d, cta: c, url: u, image: img });
+        out.push({ title: t, desc: d, cta: c, url: u, image: img, badge: b });
       };
       list.forEach((row)=>{
         if(!row || typeof row !== "object") return;
@@ -178,19 +180,20 @@
             const img = row[`gambar_${n}`] ?? row[`image_${n}`] ?? row[`gambar${n}`] ?? row[`image${n}`] ?? "";
             if(typeof val === "string" && val.includes("|")){
               const parts = val.split("|").map((s)=>s.trim());
-              pushSlot(parts[0] || `Promo ${n}`, parts[1] || "", parts[2] || cta, parts[3] || url, parts[4] || img);
+              pushSlot(parts[0] || `Promo ${n}`, parts[1] || "", parts[2] || cta, parts[3] || url, parts[4] || img, "");
             } else {
-              pushSlot("", val, cta, url, img);
+              pushSlot("", val, cta, url, img, "");
             }
           });
           return;
         }
         pushSlot(
-          row.judul ?? row.title ?? row.nama ?? "",
-          row.teks ?? row.deskripsi ?? row.text ?? row.desc ?? row.pesan ?? "",
-          row.tombol ?? row.cta ?? row.button ?? row.label ?? "Lihat",
-          row.link ?? row.url ?? row.tautan ?? "",
-          row.gambar ?? row.image ?? row.foto ?? row.img ?? ""
+          row["judul promo"] ?? row.judul_promo ?? row.judul ?? row.title ?? row.nama ?? "",
+          row.deskripsi ?? row.teks ?? row.text ?? row.desc ?? row.pesan ?? "",
+          row["teks tombol"] ?? row.teks_tombol ?? row.tombol ?? row.cta ?? row.button ?? row.label ?? "Lihat",
+          row["link url"] ?? row.link_url ?? row.link ?? row.url ?? row.tautan ?? "",
+          row.gambar ?? row.image ?? row.foto ?? row.img ?? "",
+          row.badge ?? row.label_badge ?? ""
         );
       });
       return out;
@@ -210,7 +213,9 @@
       const textEl = slot.querySelector(".promo-text");
       const btnEl = slot.querySelector(".promo-btn");
       const imgEl = slot.querySelector(".promo-img");
-      textEl.innerHTML = (item.title && item.desc) ? `<strong>${escapeHtml(item.title)}</strong> — ${escapeHtml(item.desc)}` : `<strong>${escapeHtml(item.title || item.desc)}</strong>`;
+      const badgeHtml = item.badge ? `<span class="promo-badge">${escapeHtml(item.badge)}</span>` : "";
+      const bodyHtml = (item.title && item.desc) ? `<strong>${escapeHtml(item.title)}</strong> — ${escapeHtml(item.desc)}` : `<strong>${escapeHtml(item.title || item.desc)}</strong>`;
+      textEl.innerHTML = badgeHtml + bodyHtml;
       btnEl.textContent = item.cta || "Lihat";
       if(item.url){ btnEl.href = item.url; btnEl.classList.remove("hidden"); } else { btnEl.classList.add("hidden"); }
       if(item.image){ imgEl.src = item.image; imgEl.classList.remove("hidden"); imgEl.onerror = () => { imgEl.classList.add("hidden"); syncPromoMirrors(); }; } else { imgEl.classList.add("hidden"); }

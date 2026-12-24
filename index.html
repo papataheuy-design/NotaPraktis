@@ -1,27 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
-<head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style>
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#235327" />
@@ -48,8 +27,10 @@
     .nav-btn{border:1px solid rgba(255,255,255,.24);background:transparent;color:#fff;padding:5px 10px;border-radius:8px;font-size:.8rem;cursor:pointer}
     .nav-btn.active{background:#fff;color:var(--primary);font-weight:700}
     .container{max-width:780px;margin:12px auto;padding:0 12px}
-    .cross-sell-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 11px;margin-bottom:10px;border-radius:9px;background:#eaf3eb;border:1px solid #c9decb;font-size:.78rem;color:#1c3521}
-    .cross-sell-btn{text-decoration:none;background:var(--primary);color:#fff;padding:4px 9px;border-radius:6px;font-size:.74rem;font-weight:700;white-space:nowrap;flex-shrink:0}
+    .cross-sell-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;margin-top:12px;margin-bottom:10px;border-radius:9px;background:#eaf3eb;border:1px solid #c9decb;font-size:.78rem;color:#1c3521}
+    .cross-sell-info{display:flex;align-items:center;gap:9px;min-width:0}
+    .cross-sell-img{width:34px;height:34px;border-radius:7px;object-fit:cover;flex-shrink:0;border:1px solid #c9decb;background:#fff}
+    .cross-sell-btn{text-decoration:none;background:var(--primary);color:#fff;padding:5px 10px;border-radius:6px;font-size:.74rem;font-weight:700;white-space:nowrap;flex-shrink:0}
     .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
     .card-title{font-size:.92rem;font-weight:700;margin:0 0 10px;color:var(--primary)}
     .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
@@ -111,10 +92,9 @@
     <nav class="nav-tabs"><button class="nav-btn active" data-tab="formTab">Buat Nota</button><button class="nav-btn" data-tab="historyTab">Riwayat (<span id="histCount">0</span>)</button><button class="nav-btn" data-tab="settingsTab">Pengaturan & Pro</button></nav>
   </header>
   <main class="container">
-    <div class="cross-sell-strip no-print"><span>Biar harga jual nggak kepepet margin — cek modal di <strong>Kalkulator HPP PO</strong>.</span><a href="https://sites.google.com/view/catatankonveksi" target="_blank" rel="noopener" class="cross-sell-btn">Cek HPP</a></div>
     <section id="formTab" class="tab-panel">
       <div class="card no-print"><h2 class="card-title">1. Data Dokumen</h2><div class="grid-2"><div><label>Jenis</label><select id="docType"><option value="INVOICE">INVOICE / NOTA</option><option value="KWITANSI">KWITANSI</option></select></div><div><label>Nomor</label><input type="text" id="docNumber" placeholder="INV-001" /></div><div><label>Tanggal</label><input type="date" id="docDate" /></div><div><label>Jatuh Tempo (Opsional)</label><input type="date" id="docDueDate" /></div></div><div class="grid-2" style="margin-top:10px;"><div><label>Nama Pelanggan</label><input type="text" id="custName" placeholder="Opsional" /></div><div><label>No. WA Pelanggan</label><input type="tel" id="custWa" placeholder="0812xxxx (opsional)" /></div></div></div>
-      <div class="card no-print"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h2 class="card-title" style="margin:0;">2. Rincian Barang / Jasa</h2><button type="button" class="btn btn-soft" id="addItemBtn">+ Baris</button></div><div id="itemsContainer"></div><div class="grid-2" style="margin-top:10px;"><div><label>Diskon</label><div class="discount-row"><select id="discountType" class="discount-mode"><option value="rp">Rp</option><option value="pct">%</option></select><input type="number" id="discountInput" min="0" step="any" value="0" /></div></div><div><label>Dibayar / DP (Rp)</label><input type="number" id="paidInput" min="0" value="0" /></div><div><label>Status</label><select id="docStatus"><option value="Belum Lunas">Belum Lunas</option><option value="DP">DP</option><option value="Lunas">Lunas</option></select></div><div><label>Metode Pembayaran</label><select id="paymentMethod"><option value="Cash">Cash</option><option value="Transfer">Transfer</option><option value="QRIS">QRIS</option><option value="E-Wallet">E-Wallet</option><option value="Lainnya">Lainnya</option></select></div></div><div style="margin-top:10px;"><label>Catatan</label><textarea id="notesInput" placeholder="Opsional: info bayar / keterangan"></textarea></div><div class="summary-box"><div class="summary-line"><span>Subtotal</span><strong id="sumSubtotal">Rp 0</strong></div><div class="summary-line"><span id="sumDiscountLabel">Diskon</span><span id="sumDiscount">- Rp 0</span></div><div class="summary-line summary-total"><span>Total</span><span id="sumTotal">Rp 0</span></div><div class="summary-line"><span>Dibayar / DP</span><span id="sumPaid">Rp 0</span></div><div class="summary-line"><span>Sisa / Kembali</span><strong id="sumRemain">Rp 0</strong></div></div><div class="action-bar"><button type="button" class="btn btn-primary" id="saveDocBtn">Simpan</button><button type="button" class="btn btn-wa" id="sendWaBtn">Kirim WA</button><button type="button" class="btn" id="printPdfBtn">Print / PDF</button><button type="button" class="btn btn-soft" id="btPrintBtn">Bluetooth</button></div><div id="proPromptBox" class="pro-prompt-box hidden"><div><strong>Lanjut simpan nota tanpa batas?</strong><div class="tiny-note">Sekali bayar Rp 50.000 via QRIS, tetap offline setelah aktif.</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" id="goActivateBtn" class="btn btn-primary">Masukkan Kode</button><a id="promptBuyWaLink" class="btn btn-wa" target="_blank" rel="noopener">Beli via WA</a></div></div></div>
+      <div class="card no-print"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h2 class="card-title" style="margin:0;">2. Rincian Barang / Jasa</h2><button type="button" class="btn btn-soft" id="addItemBtn">+ Baris</button></div><div id="itemsContainer"></div><div class="grid-2" style="margin-top:10px;"><div><label>Diskon</label><div class="discount-row"><select id="discountType" class="discount-mode"><option value="rp">Rp</option><option value="pct">%</option></select><input type="number" id="discountInput" min="0" step="any" value="0" /></div></div><div><label>Dibayar / DP (Rp)</label><input type="number" id="paidInput" min="0" value="0" /></div><div><label>Status</label><select id="docStatus"><option value="Belum Lunas">Belum Lunas</option><option value="DP">DP</option><option value="Lunas">Lunas</option></select></div><div><label>Metode Pembayaran</label><select id="paymentMethod"><option value="Cash">Cash</option><option value="Transfer">Transfer</option><option value="QRIS">QRIS</option><option value="E-Wallet">E-Wallet</option><option value="Lainnya">Lainnya</option></select></div></div><div style="margin-top:10px;"><label>Catatan</label><textarea id="notesInput" placeholder="Opsional: info bayar / keterangan"></textarea></div><div class="summary-box"><div class="summary-line"><span>Subtotal</span><strong id="sumSubtotal">Rp 0</strong></div><div class="summary-line"><span id="sumDiscountLabel">Diskon</span><span id="sumDiscount">- Rp 0</span></div><div class="summary-line summary-total"><span>Total</span><span id="sumTotal">Rp 0</span></div><div class="summary-line"><span>Dibayar / DP</span><span id="sumPaid">Rp 0</span></div><div class="summary-line"><span>Sisa / Kembali</span><strong id="sumRemain">Rp 0</strong></div></div><div id="promoStrip" class="cross-sell-strip no-print"><div class="cross-sell-info"><img id="promoImg" class="cross-sell-img hidden" alt="" /><span id="promoText">Biar harga jual nggak kepepet margin — cek modal di <strong>Kalkulator HPP PO</strong>.</span></div><a id="promoBtn" href="https://sites.google.com/view/catatankonveksi" target="_blank" rel="noopener" class="cross-sell-btn">Cek HPP</a></div><div class="action-bar"><button type="button" class="btn btn-primary" id="saveDocBtn">Simpan</button><button type="button" class="btn btn-wa" id="sendWaBtn">Kirim WA</button><button type="button" class="btn" id="printPdfBtn">Print / PDF</button><button type="button" class="btn btn-soft" id="btPrintBtn">Bluetooth</button></div><div id="proPromptBox" class="pro-prompt-box hidden"><div><strong>Lanjut simpan nota tanpa batas?</strong><div class="tiny-note">Sekali bayar Rp 50.000 via QRIS, tetap offline setelah aktif.</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" id="goActivateBtn" class="btn btn-primary">Masukkan Kode</button><a id="promptBuyWaLink" class="btn btn-wa" target="_blank" rel="noopener">Beli via WA</a></div></div></div>
       <div id="paperWrapper" class="paper-wrapper hidden"><div id="docPreview" class="paper-sheet"><div class="watermark-lunas" aria-hidden="true">LUNAS</div><div id="previewContent"></div></div></div>
     </section>
     <section id="historyTab" class="tab-panel hidden"><div id="proStatsCard" class="card pro-stats-card hidden"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;"><h2 class="card-title" style="margin:0;">Statistik Omzet (6 Bulan Terakhir)</h2><span class="pro-tag">PRO</span></div><div class="stats-grid"><div class="stat-box"><div class="stat-label">Total Omzet</div><div class="stat-val" id="statTotalOmzet">Rp 0</div></div><div class="stat-box"><div class="stat-label">Sudah Lunas</div><div class="stat-val" id="statTotalLunas">Rp 0</div></div><div class="stat-box"><div class="stat-label">Piutang / Sisa</div><div class="stat-val" id="statTotalPiutang" style="color:var(--danger);">Rp 0</div></div><div class="stat-box"><div class="stat-label">Total Nota</div><div class="stat-val" id="statTotalDocs">0</div></div></div><div id="proMiniChart" class="mini-chart"></div></div><div class="card"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px;"><h2 class="card-title" style="margin:0;">Riwayat</h2><div style="display:flex;flex-wrap:wrap;gap:6px;"><select id="filterStatus" style="width:auto;padding:6px 8px;font-size:.82rem;"><option value="ALL">Semua Status</option><option value="Belum Lunas">Belum Lunas</option><option value="DP">DP</option><option value="Lunas">Lunas</option></select><input type="search" id="searchHistory" placeholder="Cari nomor atau nama..." style="max-width:210px;" /></div></div><div id="historyList"></div></div></section>
@@ -130,6 +110,8 @@
     nkTrack('pwa_visit');
     // ===== AKHIR TRACKING PWA - BARU =====
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzXt_HUpYuFkGU7OeshztVuKXd79Qg2OV0Tlwxf6KxFzB04EEZ-QMbtYRTt_bXJhgcclw/exec";
+    const PROMO_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyiYGEaYcsfhnJVc_2uJPBUgV5p7RxOBZC33A96B-VoSnOf5JXMcVGs8cXuob_2C1bU/exec";
+    const PROMO_SHEET_NAME = "PROMO_ITEMS";
     const ADMIN_WA = "6289525806322";
     const FREE_DOC_LIMIT = 75;
     const DB_NAME = "NotaKilatDB";
@@ -140,6 +122,7 @@
     let usageMeta = { totalCreated: 0, deviceId: "" };
     let deferredInstallPrompt = null;
     let forceShowPaper = false;
+    let promoTimer = null;
     const fmtRp = (n) => "Rp " + Math.round(Number(n) || 0).toLocaleString("id-ID");
     function showToast(m){ const el=document.getElementById("toast"); el.textContent=m; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),2800); }
     function openDB(){ return new Promise((res,rej)=>{ const req=indexedDB.open(DB_NAME,DB_VERSION); req.onupgradeneeded=(e)=>{ const d=e.target.result; if(!d.objectStoreNames.contains("docs")) d.createObjectStore("docs",{keyPath:"id"}); if(!d.objectStoreNames.contains("meta")) d.createObjectStore("meta",{keyPath:"key"}); }; req.onsuccess=()=>{db=req.result;res(db)}; req.onerror=()=>rej(req.error); }); }
@@ -149,7 +132,85 @@
     function idbDelete(s,k){ return new Promise((res,rej)=>{ const r=db.transaction(s,"readwrite").objectStore(s).delete(k); r.onsuccess=()=>res(); r.onerror=()=>rej(r.error); }); }
     function escapeHtml(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
     function generateDeviceId(){ return "DEV-"+Math.random().toString(36).slice(2,7).toUpperCase()+"-"+Date.now().toString(36).toUpperCase(); }
-    function requestAppsScriptJsonp(paramsObj, timeoutMs=12000){ return new Promise((resolve,reject)=>{ const cbName="__nkLicCb_"+Date.now()+"_"+Math.floor(Math.random()*1e6); const script=document.createElement("script"); let settled=false; const cleanup=()=>{ if(window[cbName]) delete window[cbName]; if(script.parentNode) script.parentNode.removeChild(script); }; const timer=setTimeout(()=>{ if(settled) return; settled=true; cleanup(); reject(new Error("Timeout")); },timeoutMs); window[cbName]=(data)=>{ if(settled) return; settled=true; clearTimeout(timer); cleanup(); resolve(data); }; const qs=new URLSearchParams({...paramsObj, callback:cbName}); script.src=`${APPS_SCRIPT_URL}?${qs.toString()}`; script.async=true; script.onerror=()=>{ if(settled) return; settled=true; clearTimeout(timer); cleanup(); reject(new Error("Script load error")); }; document.body.appendChild(script); }); }
+    function requestJsonpFrom(baseUrl, paramsObj, timeoutMs=12000){ return new Promise((resolve,reject)=>{ const cbName="__nkCb_"+Date.now()+"_"+Math.floor(Math.random()*1e6); const script=document.createElement("script"); let settled=false; const cleanup=()=>{ if(window[cbName]) delete window[cbName]; if(script.parentNode) script.parentNode.removeChild(script); }; const timer=setTimeout(()=>{ if(settled) return; settled=true; cleanup(); reject(new Error("Timeout")); },timeoutMs); window[cbName]=(data)=>{ if(settled) return; settled=true; clearTimeout(timer); cleanup(); resolve(data); }; const qs=new URLSearchParams({...paramsObj, callback:cbName}); script.src=`${baseUrl}?${qs.toString()}`; script.async=true; script.onerror=()=>{ if(settled) return; settled=true; clearTimeout(timer); cleanup(); reject(new Error("Script load error")); }; document.body.appendChild(script); }); }
+    function requestAppsScriptJsonp(paramsObj, timeoutMs=12000){ return requestJsonpFrom(APPS_SCRIPT_URL, paramsObj, timeoutMs); }
+    function normalizePromoItems(raw){
+      const list = Array.isArray(raw) ? raw : (raw && (Array.isArray(raw.items) ? raw.items : Array.isArray(raw.data) ? raw.data : []));
+      return list.map((row)=>{
+        if(!row || typeof row !== "object") return null;
+        const activeVal = row.aktif ?? row.active ?? row.status ?? "YA";
+        const isOff = ["TIDAK","NO","FALSE","0","NONAKTIF","OFF"].includes(String(activeVal).trim().toUpperCase());
+        if(isOff) return null;
+        const title = String(row.judul ?? row.title ?? row.nama ?? "").trim();
+        const desc = String(row.teks ?? row.deskripsi ?? row.text ?? row.desc ?? row.pesan ?? "").trim();
+        const cta = String(row.tombol ?? row.cta ?? row.button ?? row.label ?? "Lihat").trim();
+        const url = String(row.link ?? row.url ?? row.tautan ?? "").trim();
+        const image = String(row.gambar ?? row.image ?? row.foto ?? row.img ?? "").trim();
+        if(!title && !desc) return null;
+        return { title, desc, cta, url, image };
+      }).filter(Boolean);
+    }
+    function applyPromoItemToDom(item){
+      if(!item) return;
+      const textEl = document.getElementById("promoText");
+      const btnEl = document.getElementById("promoBtn");
+      const imgEl = document.getElementById("promoImg");
+      if(item.title && item.desc){
+        textEl.innerHTML = `<strong>${escapeHtml(item.title)}</strong> — ${escapeHtml(item.desc)}`;
+      } else {
+        textEl.innerHTML = `<strong>${escapeHtml(item.title || item.desc)}</strong>`;
+      }
+      btnEl.textContent = item.cta || "Lihat";
+      if(item.url){
+        btnEl.href = item.url;
+        btnEl.classList.remove("hidden");
+      } else {
+        btnEl.classList.add("hidden");
+      }
+      if(item.image){
+        imgEl.src = item.image;
+        imgEl.classList.remove("hidden");
+        imgEl.onerror = () => imgEl.classList.add("hidden");
+      } else {
+        imgEl.classList.add("hidden");
+      }
+    }
+    function startPromoRotation(items){
+      if(!items || !items.length) return;
+      if(promoTimer) clearInterval(promoTimer);
+      let idx = 0;
+      applyPromoItemToDom(items[0]);
+      if(items.length > 1){
+        promoTimer = setInterval(()=>{
+          idx = (idx + 1) % items.length;
+          applyPromoItemToDom(items[idx]);
+        }, 7000);
+      }
+    }
+    async function loadPromoFromSheet(){
+      try{
+        const cachedPromo = await idbGet("meta", "cachedPromos");
+        if(cachedPromo && Array.isArray(cachedPromo.value) && cachedPromo.value.length){
+          startPromoRotation(cachedPromo.value);
+        }
+      }catch(_){}
+      if(!navigator.onLine) return;
+      try{
+        let raw = null;
+        try{
+          raw = await requestJsonpFrom(PROMO_SCRIPT_URL, { action: "promo", sheet: PROMO_SHEET_NAME }, 10000);
+        }catch(_){
+          const url = `${PROMO_SCRIPT_URL}?action=promo&sheet=${encodeURIComponent(PROMO_SHEET_NAME)}`;
+          const resp = await fetch(url, { method: "GET", cache: "no-store" });
+          raw = JSON.parse(await resp.text());
+        }
+        const items = normalizePromoItems(raw);
+        if(items.length){
+          startPromoRotation(items);
+          try{ await idbPut("meta", { key: "cachedPromos", value: items }); }catch(_){}
+        }
+      }catch(_){}
+    }
     async function activateLicenseViaSheet(){ const code=(document.getElementById("licenseInput").value||"").trim().toUpperCase(); if(!code) return showToast("Masukkan kode lisensi dulu"); const btn=document.getElementById("activateLicBtn"); btn.disabled=true; btn.textContent="Mengecek..."; try{ let data=null; try{ data=await requestAppsScriptJsonp({action:"activate",code,device:usageMeta.deviceId}); }catch(_){ const url=`${APPS_SCRIPT_URL}?action=activate&code=${encodeURIComponent(code)}&device=${encodeURIComponent(usageMeta.deviceId)}`; const resp=await fetch(url,{method:"GET",cache:"no-store"}); data=JSON.parse(await resp.text()); } if(data&&data.ok){ licenseState={active:true,code,activatedAt:new Date().toISOString().slice(0,10)}; await idbPut("meta",{key:"licenseState",value:licenseState}); renderLicenseUI(); showToast(data.message||"Lisensi Pro berhasil aktif!"); } else { showToast((data&&data.message)||"Kode tidak valid"); } }catch(err){ showToast("Gagal sinkron lisensi. Pastikan deploy Apps Script akses Anyone & versi baru."); } finally{ btn.disabled=false; btn.textContent="Aktifkan"; } }
     function addItemRow(item={name:"",qty:1,unit:"pcs",price:0}){ const wrap=document.createElement("div"); wrap.className="item-row"; wrap.innerHTML=`<div class="item-grid"><div class="full-mobile"><label>Item / Jasa</label><input type="text" class="it-name" value="${escapeHtml(item.name)}" placeholder="Contoh: Jasa servis / Kaos" /></div><div><label>Qty</label><input type="number" class="it-qty" min="0" step="any" value="${item.qty}" /></div><div><label>Satuan</label><input type="text" class="it-unit" value="${escapeHtml(item.unit||"")}" placeholder="pcs" /></div><div><label>Harga</label><input type="number" class="it-price" min="0" value="${item.price}" /></div><div><button type="button" class="btn btn-danger remove-item-btn">Hapus</button></div></div>`; wrap.querySelectorAll("input").forEach((i)=>i.addEventListener("input",()=>{updateCalculations();renderPreview();})); wrap.querySelector(".remove-item-btn").addEventListener("click",()=>{ if(document.querySelectorAll(".item-row").length<=1) return showToast("Minimal 1 baris"); wrap.remove(); updateCalculations(); renderPreview(); }); document.getElementById("itemsContainer").appendChild(wrap); updateCalculations(); renderPreview(); }
     function getItemsFromDom(){ return [...document.querySelectorAll(".item-row")].map((r)=>{ const name=r.querySelector(".it-name").value.trim(); const qty=parseFloat(r.querySelector(".it-qty").value)||0; const unit=r.querySelector(".it-unit").value.trim(); const price=parseFloat(r.querySelector(".it-price").value)||0; return {name,qty,unit,price,subtotal:qty*price}; }).filter((it)=>it.name||it.subtotal>0); }
@@ -180,7 +241,7 @@
     window.addEventListener("beforeinstallprompt",(e)=>{ e.preventDefault(); deferredInstallPrompt=e; nkTrack('pwa_install_prompt_shown'); });
     window.addEventListener("appinstalled",()=>{ deferredInstallPrompt=null; setInstalledState(); nkTrack('pwa_installed'); showToast("Aplikasi terpasang"); });
     (async function init(){
-      updateNetworkPill(); window.addEventListener("online",updateNetworkPill); window.addEventListener("offline",updateNetworkPill);
+      updateNetworkPill(); window.addEventListener("online",()=>{ updateNetworkPill(); loadPromoFromSheet(); }); window.addEventListener("offline",updateNetworkPill);
       if(window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone){ setInstalledState(); }
       document.getElementById("headerInstallBtn").addEventListener("click", async ()=>{
         if(deferredInstallPrompt){ nkTrack('pwa_install_click'); deferredInstallPrompt.prompt(); const res=await deferredInstallPrompt.userChoice; nkTrack('pwa_install_choice',{pwa_install_outcome:(res&&res.outcome)||'unknown'}); deferredInstallPrompt=null; if(res&&res.outcome==="accepted") setInstalledState(); return; }
@@ -207,9 +268,9 @@
       addItemRow({name:"",qty:1,unit:"pcs",price:0});
       try{ await openDB(); const sb=await idbGet("meta","bizProfile"); if(sb&&sb.value){ bizProfile=sb.value; document.getElementById("bizName").value=bizProfile.name||""; document.getElementById("bizContact").value=bizProfile.contact||""; document.getElementById("bizAddress").value=bizProfile.address||""; } const sl=await idbGet("meta","licenseState"); if(sl&&sl.value) licenseState=sl.value; const su=await idbGet("meta","usageMeta"); if(su&&su.value) usageMeta=su.value; if(!usageMeta.deviceId){ usageMeta.deviceId=generateDeviceId(); await idbPut("meta",{key:"usageMeta",value:usageMeta}); } await refreshHistory(); }catch(_){}
       document.getElementById("docNumber").value="INV-"+String(usageMeta.totalCreated+1).padStart(3,"0");
-      renderLicenseUI(); renderPreview();
+      renderLicenseUI(); renderPreview(); loadPromoFromSheet();
       if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js").catch(()=>{}); }
     })();
   </script>
-<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
+</body>
 </html>

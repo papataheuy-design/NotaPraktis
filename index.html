@@ -81,6 +81,43 @@
     @media print{body{background:#fff;padding:0}.topbar,.no-print,.action-bar,.nav-tabs,.toast,.cross-sell-strip,.pro-prompt-box{display:none!important}.container{max-width:100%;margin:0;padding:0}.paper-wrapper{display:block!important}.paper-sheet{border:none;border-top:none;box-shadow:none;background:#fff;padding:6px}.watermark-lunas{color:rgba(22,121,76,.24)!important;border-color:rgba(22,121,76,.35)!important}}
   </style>
 </head>
+  <!-- MaeTracker v3 — pasang sebelum </body> -->
+<script>
+(function () {
+  var CONFIG = {
+    site_id: "https-notapraktis-vercel-app-319",
+    secret_key: "mt_live_ZmQBsk5bqwpTPQwz",
+    endpoint: "https://script.google.com/macros/s/AKfycbykg9qJPzFaRYfom1smRhjGSOyXPig6aJYCvsuYpDYBsyaoLKUvBO9d3bgHSMh_xoAj/exec"
+  };
+  function device() {
+    if (/Android/i.test(navigator.userAgent)) return "Android";
+    if (/iPhone|iPad/i.test(navigator.userAgent)) return "iOS";
+    return "Desktop";
+  }
+  function send(eventName, extra) {
+    var payload = {
+      site_id: CONFIG.site_id,
+      secret_key: CONFIG.secret_key,
+      page: location.pathname + location.search,
+      event: eventName,
+      device: device(),
+      is_pwa: window.matchMedia("(display-mode: standalone)").matches,
+      referrer: document.referrer || "langsung",
+      city: "diisi dari IP di sisi penerima",
+      ts: new Date().toISOString()
+    };
+    Object.assign(payload, extra || {});
+    // Kirim sebagai pratinjau lokal — ganti dengan pengiriman ke endpoint saat sudah siap.
+    console.log("MaeTracker", payload);
+  }
+  window.MaeTracker = { send: send, site_id: CONFIG.site_id };
+  send("page_view");
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-track]");
+    if (b) send(b.getAttribute("data-track") || "click");
+  });
+})();
+</script>
 <body>
   <!-- GTM noscript -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TT6HBBD5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
